@@ -15,6 +15,10 @@
 			 <&{/axi/ipi@ff340000/child@ff320000} 0>,
 			 <&{/axi/ipi@ff340000/child@ff320000} 1>;
 		mbox-names = "tx_0", "rx_0", "tx_1", "rx_1";
+		/* Each core's remoteproc: ucube_lkm sends the core its shared
+		 * memory window every time remoteproc starts it */
+		ucube,rproc = <&{/remoteproc@ffe00000/r5f@0}>,
+			      <&{/remoteproc@ffe00000/r5f@1}>;
 	};
 
 	debug_bridge@80000000 {
