@@ -1,0 +1,5 @@
+# The board has no RTC battery: the RTC calibration register powers up as
+# garbage, which the zynqmp RTC driver keeps (it only sets it when it reads
+# 0), and the RTC then runs at about half speed. A zero offset makes the
+# driver write the nominal value for the 32.768 kHz oscillator.
+ACTION=="add", SUBSYSTEM=="rtc", KERNEL=="rtc0", ATTR{offset}="0"

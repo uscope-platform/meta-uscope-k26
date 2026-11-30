@@ -1,0 +1,14 @@
+[Unit]
+Description=Write the NTP-synchronised system time into the RTC
+# The board has no RTC battery, so the RTC is wrong after a cold boot until
+# the kernel writes the time back into it (every 11 minutes once NTP is
+# synchronised). This does it once, as soon as NTP has synchronised.
+Wants=systemd-time-wait-sync.service
+After=time-sync.target
+
+[Service]
+Type=oneshot
+ExecStart=hwclock --systohc
+
+[Install]
+WantedBy=multi-user.target

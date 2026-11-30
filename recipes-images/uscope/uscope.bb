@@ -22,6 +22,7 @@ IMAGE_INSTALL:append = " \
     avahi-daemon \
     ucube_lkm \
     xvc-driver \
+    rtc-sync \
     open-amp \
     gcc-arm-none-eabi \
     packagegroup-openamp \
