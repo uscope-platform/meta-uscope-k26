@@ -1,0 +1,6 @@
+# The LPD system watchdog (ff150000) belongs to the R5_0 firmware. cdns-wdt
+# stays bound to it, which keeps its clock on and logs its expiries, but it
+# only writes the hardware when its /dev/watchdogN is opened: remove the node
+# so no application can open it to reprogram or stop the watchdog. Matched by
+# its device, not its number. Linux's own watchdog (fd4d0000) keeps its nodes.
+ACTION=="add", SUBSYSTEM=="watchdog", KERNELS=="ff150000.watchdog", MODE:="0000", RUN+="/bin/rm -f /dev/%k"
